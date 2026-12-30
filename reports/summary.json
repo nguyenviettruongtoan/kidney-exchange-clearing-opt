@@ -1,0 +1,27 @@
+{
+  "mode": "full",
+  "backend": "cpp17",
+  "cpp_available": true,
+  "elapsed_seconds": 219.3,
+  "n_seeds": 16,
+  "exp1": {
+    "best_policy": "FA Cycles+Chains (L\u22644)",
+    "best_exp_tx": 3.4083530203289767
+  },
+  "exp2": {
+    "fail_rates_tested": 5
+  },
+  "exp3": {
+    "epochs": 20
+  },
+  "exp4": {
+    "weights_tested": 6
+  },
+  "exp5": {
+    "bonuses_tested": 4
+  },
+  "exp6": {
+    "max_speedup": 87.59033086585299,
+    "backend": "cpp17"
+  }
+}

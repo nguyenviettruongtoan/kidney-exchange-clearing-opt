@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>kidney-exchange-clearing-opt — Interactive Analytics Dashboard</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#94a3b8; --accent:#14b8a6; --blue:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+  h1 { font-size:1.45rem; color:#f8fafc; }
+  .sub { color:var(--muted); font-size:0.86rem; margin-top:4px; }
+  .badge { background:#0f2942; color:var(--blue); border:1px solid #1e3a5f; padding:4px 10px; border-radius:999px; font-size:0.78rem; font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:18px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .kpi .lbl { font-size:0.74rem; color:var(--muted); text-transform:uppercase; }
+  .kpi .val { font-size:1.3rem; font-weight:700; color:#f8fafc; margin-top:3px; }
+  .kpi .hint { font-size:0.74rem; color:var(--accent); margin-top:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(480px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .plot { width:100%; height:335px; }
+  footer { margin-top:18px; color:var(--muted); font-size:0.78rem; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>kidney-exchange-clearing-opt</h1>
+      <div class="sub">Failure-Aware Dynamic Kidney Exchange Clearinghouse, C++17 Exact Packing &amp; PyTorch Calibrated Risk | Author: Nguyen Viet Truong Toan (HUIT)</div>
+    </div>
+    <span class="badge">Backend: CPP17 &bull; 16 seeds &bull; 219.3s</span>
+  </header>
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Best Policy Exp Tx</div><div class="val">3.41</div><div class="hint">FA Cycles+Chains (L≤4)</div></div>
+    <div class="kpi"><div class="lbl">Naive Hiding Rate</div><div class="val">21.4%</div><div class="hint">Hub hospital H0 (bonus=0)</div></div>
+    <div class="kpi"><div class="lbl">Peak C++17 Speedup</div><div class="val">87.6&times;</div><div class="hint">vs Pure-Python mirror</div></div>
+    <div class="kpi"><div class="lbl">Run Mode</div><div class="val">FULL</div><div class="hint">HiGHS ILP + C++17 BnB</div></div>
+  </section>
+  <section class="grid">
+    <div class="card"><div id="p1" class="plot"></div></div>
+    <div class="card"><div id="p2" class="plot"></div></div>
+    <div class="card"><div id="p3" class="plot"></div></div>
+    <div class="card"><div id="p4" class="plot"></div></div>
+    <div class="card"><div id="p5" class="plot"></div></div>
+    <div class="card"><div id="p6" class="plot"></div></div>
+  </section>
+  <footer>All metrics sourced from real C++17/HiGHS/PyTorch experiment CSVs &bull; Plotly CDN (&lt; 300 KB).</footer>
+</div>
+<script>
+const D = {"mb":[{"policy":"Det 2-Cycles","exp_tx_mean":1.307,"exp_tx_ci95":0.42,"planned_tx_mean":8.625,"failure_aware":false},{"policy":"Det Cycles (k\u22643)","exp_tx_mean":1.14,"exp_tx_ci95":0.357,"planned_tx_mean":14.0,"failure_aware":false},{"policy":"Det Cycles+Chains (L\u22644)","exp_tx_mean":2.356,"exp_tx_ci95":0.399,"planned_tx_mean":20.75,"failure_aware":false},{"policy":"Det Long Chains (L\u22645)","exp_tx_mean":2.12,"exp_tx_ci95":0.44,"planned_tx_mean":20.625,"failure_aware":false},{"policy":"FA 2-Cycles","exp_tx_mean":1.456,"exp_tx_ci95":0.428,"planned_tx_mean":8.25,"failure_aware":true},{"policy":"FA Cycles (k\u22643)","exp_tx_mean":1.61,"exp_tx_ci95":0.422,"planned_tx_mean":11.562,"failure_aware":true},{"policy":"FA Cycles+Chains (L\u22644)","exp_tx_mean":3.408,"exp_tx_ci95":0.553,"planned_tx_mean":16.75,"failure_aware":true},{"policy":"FA Cycles+Chains (L\u22645)","exp_tx_mean":3.333,"exp_tx_ci95":0.532,"planned_tx_mean":16.562,"failure_aware":true}],"fs":[{"base_fail_rate":0.05,"policy":"Det 2-Cycles","exp_tx_mean":5.4426,"shatter_rate_mean":0.3156},{"base_fail_rate":0.05,"policy":"Det Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":13.432,"shatter_rate_mean":0.4183},{"base_fail_rate":0.05,"policy":"FA Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":14.2338,"shatter_rate_mean":0.3877},{"base_fail_rate":0.15,"policy":"Det 2-Cycles","exp_tx_mean":3.0044,"shatter_rate_mean":0.6205},{"base_fail_rate":0.15,"policy":"Det Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":6.5171,"shatter_rate_mean":0.7298},{"base_fail_rate":0.15,"policy":"FA Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":7.8619,"shatter_rate_mean":0.6512},{"base_fail_rate":0.25,"policy":"Det 2-Cycles","exp_tx_mean":1.7748,"shatter_rate_mean":0.7755},{"base_fail_rate":0.25,"policy":"Det Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":3.755,"shatter_rate_mean":0.8566},{"base_fail_rate":0.25,"policy":"FA Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":4.9409,"shatter_rate_mean":0.7956},{"base_fail_rate":0.35,"policy":"Det 2-Cycles","exp_tx_mean":1.0708,"shatter_rate_mean":0.8645},{"base_fail_rate":0.35,"policy":"Det Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":2.3568,"shatter_rate_mean":0.9196},{"base_fail_rate":0.35,"policy":"FA Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":3.3117,"shatter_rate_mean":0.8818},{"base_fail_rate":0.45,"policy":"Det 2-Cycles","exp_tx_mean":0.6473,"shatter_rate_mean":0.9183},{"base_fail_rate":0.45,"policy":"Det Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":1.5477,"shatter_rate_mean":0.9539},{"base_fail_rate":0.45,"policy":"FA Cycles+Chains (k\u22643,L\u22644)","exp_tx_mean":2.2805,"shatter_rate_mean":0.9284}],"db":[{"regime":"Low Attrition (2%/epoch)","batch_interval":1,"policy":"Deterministic","match_rate_mean":0.1246},{"regime":"Low Attrition (2%/epoch)","batch_interval":1,"policy":"Failure-Aware","match_rate_mean":0.1452},{"regime":"Low Attrition (2%/epoch)","batch_interval":2,"policy":"Deterministic","match_rate_mean":0.1088},{"regime":"Low Attrition (2%/epoch)","batch_interval":2,"policy":"Failure-Aware","match_rate_mean":0.1202},{"regime":"Low Attrition (2%/epoch)","batch_interval":4,"policy":"Deterministic","match_rate_mean":0.0907},{"regime":"Low Attrition (2%/epoch)","batch_interval":4,"policy":"Failure-Aware","match_rate_mean":0.1122},{"regime":"Low Attrition (2%/epoch)","batch_interval":6,"policy":"Deterministic","match_rate_mean":0.0901},{"regime":"Low Attrition (2%/epoch)","batch_interval":6,"policy":"Failure-Aware","match_rate_mean":0.1173},{"regime":"High Attrition (12%/epoch)","batch_interval":1,"policy":"Deterministic","match_rate_mean":0.0909},{"regime":"High Attrition (12%/epoch)","batch_interval":1,"policy":"Failure-Aware","match_rate_mean":0.0937},{"regime":"High Attrition (12%/epoch)","batch_interval":2,"policy":"Deterministic","match_rate_mean":0.0893},{"regime":"High Attrition (12%/epoch)","batch_interval":2,"policy":"Failure-Aware","match_rate_mean":0.0778},{"regime":"High Attrition (12%/epoch)","batch_interval":4,"policy":"Deterministic","match_rate_mean":0.0637},{"regime":"High Attrition (12%/epoch)","batch_interval":4,"policy":"Failure-Aware","match_rate_mean":0.0689},{"regime":"High Attrition (12%/epoch)","batch_interval":6,"policy":"Deterministic","match_rate_mean":0.0636},{"regime":"High Attrition (12%/epoch)","batch_interval":6,"policy":"Failure-Aware","match_rate_mean":0.0655}],"ff":[{"high_pra_weight":1.0,"exp_hp_tx_mean":0.2038,"exp_tx_mean":3.411,"price_of_fairness_mean":0.0},{"high_pra_weight":1.5,"exp_hp_tx_mean":0.2911,"exp_tx_mean":3.3856,"price_of_fairness_mean":0.0085},{"high_pra_weight":2.5,"exp_hp_tx_mean":0.4053,"exp_tx_mean":3.2838,"price_of_fairness_mean":0.0429},{"high_pra_weight":4.0,"exp_hp_tx_mean":0.5027,"exp_tx_mean":3.0748,"price_of_fairness_mean":0.104},{"high_pra_weight":8.0,"exp_hp_tx_mean":0.5944,"exp_tx_mean":2.7085,"price_of_fairness_mean":0.2047},{"high_pra_weight":15.0,"exp_hp_tx_mean":0.6195,"exp_tx_mean":2.4847,"price_of_fairness_mean":0.2661}],"ic":[{"internal_bonus":0.0,"profitable_hiding_rate":0.2143,"social_welfare_loss_mean":0.0291},{"internal_bonus":0.25,"profitable_hiding_rate":0.0714,"social_welfare_loss_mean":0.0133},{"internal_bonus":0.5,"profitable_hiding_rate":0.0,"social_welfare_loss_mean":0.0066},{"internal_bonus":1.0,"profitable_hiding_rate":0.0,"social_welfare_loss_mean":0.014}],"ml":[{"n_hist":400,"method":"Naive Det (p=1)","pct_oracle_mean":67.6609,"ece_mean":0.5732},{"n_hist":400,"method":"Constant Mean Prob","pct_oracle_mean":74.7479,"ece_mean":0.0453},{"n_hist":400,"method":"Logistic Regression","pct_oracle_mean":98.662,"ece_mean":0.0721},{"n_hist":400,"method":"PyTorch MLP (uncal)","pct_oracle_mean":97.6548,"ece_mean":0.0765},{"n_hist":400,"method":"PyTorch MLP (calibrated)","pct_oracle_mean":95.4585,"ece_mean":0.077},{"n_hist":400,"method":"Oracle True Prob","pct_oracle_mean":100.0,"ece_mean":0.0593},{"n_hist":1500,"method":"Naive Det (p=1)","pct_oracle_mean":67.6609,"ece_mean":0.6012},{"n_hist":1500,"method":"Constant Mean Prob","pct_oracle_mean":75.7396,"ece_mean":0.0493},{"n_hist":1500,"method":"Logistic Regression","pct_oracle_mean":98.2901,"ece_mean":0.081},{"n_hist":1500,"method":"PyTorch MLP (uncal)","pct_oracle_mean":97.663,"ece_mean":0.0755},{"n_hist":1500,"method":"PyTorch MLP (calibrated)","pct_oracle_mean":96.8814,"ece_mean":0.0781},{"n_hist":1500,"method":"Oracle True Prob","pct_oracle_mean":100.0,"ece_mean":0.0737},{"n_hist":5000,"method":"Naive Det (p=1)","pct_oracle_mean":67.6609,"ece_mean":0.5583},{"n_hist":5000,"method":"Constant Mean Prob","pct_oracle_mean":75.7396,"ece_mean":0.0274},{"n_hist":5000,"method":"Logistic Regression","pct_oracle_mean":99.638,"ece_mean":0.0719},{"n_hist":5000,"method":"PyTorch MLP (uncal)","pct_oracle_mean":97.9042,"ece_mean":0.0626},{"n_hist":5000,"method":"PyTorch MLP (calibrated)","pct_oracle_mean":97.9042,"ece_mean":0.0635},{"n_hist":5000,"method":"Oracle True Prob","pct_oracle_mean":100.0,"ece_mean":0.07}],"bm":[{"kernel":"Chain Enumeration","size":5,"speedup":6.376,"cpp_ms":0.4,"python_ms":2.552},{"kernel":"Cycle Enumeration (k\u22643)","size":60,"speedup":1.981,"cpp_ms":0.464,"python_ms":0.92},{"kernel":"Exact BnB Packing","size":2,"speedup":1.514,"cpp_ms":0.125,"python_ms":0.189},{"kernel":"Execution MC Eval","size":20000,"speedup":87.59,"cpp_ms":8.293,"python_ms":726.369}]};
+const L = (t, x, y) => ({ title:{text:t,font:{color:'#f1f5f9',size:13}}, paper_bgcolor:'#111827', plot_bgcolor:'#0f172a', font:{color:'#cbd5e1',size:11}, margin:{l:58,r:20,t:42,b:46}, xaxis:{title:x,gridcolor:'#1e293b'}, yaxis:{title:y,gridcolor:'#1e293b'}, legend:{bgcolor:'rgba(17,24,39,0.75)',font:{size:10}} });
+const C = { responsive:true, displayModeBar:false };
+
+Plotly.newPlot('p1', [{ type:'bar', orientation:'h', y:D.mb.map(r=>r.policy), x:D.mb.map(r=>r.exp_tx_mean), error_x:{type:'data',array:D.mb.map(r=>r.exp_tx_ci95),color:'#e2e8f0'}, marker:{color:D.mb.map(r=>r.failure_aware?'#14b8a6':'#f87171')} }], Object.assign(L('Expected Realized Transplants (±95% CI)','Expected Transplants',''),{margin:{l:160,r:20,t:42,b:44}}), C);
+
+const fp = ['Det 2-Cycles','Det Cycles+Chains (k≤3,L≤4)','FA Cycles+Chains (k≤3,L≤4)'];
+const fc = ['#94a3b8','#f87171','#14b8a6'];
+Plotly.newPlot('p2', fp.map((p,i)=>{ const s=D.fs.filter(r=>r.policy===p); return {type:'scatter',mode:'lines+markers',name:p,x:s.map(r=>r.base_fail_rate*100),y:s.map(r=>r.exp_tx_mean),line:{color:fc[i],width:2}}; }), L('Long-Cycle/Chain Collapse vs Failure Rate','Failure Rate (%)','Expected Transplants'), C);
+
+const d1 = D.db.filter(r=>r.regime.includes('High') && r.policy==='Failure-Aware');
+const d2 = D.db.filter(r=>r.regime.includes('Low') && r.policy==='Failure-Aware');
+Plotly.newPlot('p3', [
+  {type:'scatter',mode:'lines+markers',name:'Low Attrition (2%)',x:d2.map(r=>r.batch_interval),y:d2.map(r=>r.match_rate_mean*100),line:{color:'#38bdf8',width:2}},
+  {type:'scatter',mode:'lines+markers',name:'High Attrition (12%)',x:d1.map(r=>r.batch_interval),y:d1.map(r=>r.match_rate_mean*100),line:{color:'#f87171',width:2}}
+], L('Dynamic Batching Attrition Trap (FA Policy)','Batch Interval b (epochs)','Match Rate (%)'), C);
+
+Plotly.newPlot('p4', [{type:'scatter',mode:'lines+markers+text',x:D.ff.map(r=>r.exp_hp_tx_mean),y:D.ff.map(r=>r.exp_tx_mean),text:D.ff.map(r=>'w='+r.high_pra_weight),textposition:'top center',line:{color:'#a78bfa',width:2}}], L('Fairness-Efficiency Frontier (Price of Fairness)','High-PRA Expected Tx','Total Expected Tx'), C);
+
+const ms = ['Naive Det (p=1)','Logistic Regression','PyTorch MLP (uncal)','PyTorch MLP (calibrated)'];
+const mc = ['#94a3b8','#38bdf8','#f87171','#14b8a6'];
+Plotly.newPlot('p5', ms.map((m,i)=>{ const s=D.ml.filter(r=>r.method===m); return {type:'scatter',mode:'lines+markers',name:m,x:s.map(r=>r.n_hist),y:s.map(r=>r.pct_oracle_mean),line:{color:mc[i],width:2}}; }), Object.assign(L('Estimate-then-Optimize (% of Oracle)','Training Edges N (log)','% Oracle'),{xaxis:{type:'log',gridcolor:'#1e293b',title:'Training Edges N (log)'}}), C);
+
+Plotly.newPlot('p6', [{type:'bar',orientation:'h',y:D.bm.map(r=>r.kernel),x:D.bm.map(r=>r.speedup),text:D.bm.map(r=>r.speedup.toFixed(1)+'×'),textposition:'outside',marker:{color:'#14b8a6'}}], Object.assign(L('Native C++17 vs Pure Python Speedup','Speedup (log)',''),{xaxis:{type:'log',gridcolor:'#1e293b',title:'Speedup (×)'},margin:{l:155,r:45,t:42,b:44}}), C);
+</script>
+</body>
+</html>
